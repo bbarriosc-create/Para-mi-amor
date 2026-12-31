@@ -30,11 +30,38 @@ const FOTOS = [
     imgsCentro.find((img) => img !== visorBg) ||
     null;
 
-  const visorTitulo =
+  let visorTitulo =
     document.getElementById("titulo-foto") ||
     document.getElementById("visor-titulo") ||
-    contenedorCentro?.querySelector(".titulo, .visor-titulo, .pie-foto, figcaption") ||
-    document.querySelector(".visor-titulo, .titulo-central");
+    document.getElementById("pie-foto") ||
+    contenedorCentro?.querySelector(
+      ".titulo, .visor-titulo, .pie-foto, .pie, .caption, .titulo-central, figcaption"
+    ) ||
+    document.querySelector(".visor-titulo, .titulo-central, .pie-foto, .pie, .caption");
+
+  if (!visorTitulo && contenedorCentro) {
+    visorTitulo = document.createElement("div");
+    visorTitulo.id = "visor-titulo-auto";
+    visorTitulo.style.cssText = [
+      "position:absolute",
+      "left:50%",
+      "bottom:14px",
+      "transform:translateX(-50%)",
+      "z-index:5",
+      "padding:6px 16px",
+      "border-radius:999px",
+      "background:rgba(5,7,12,0.72)",
+      "color:#f6f1e7",
+      "font-size:0.95rem",
+      "letter-spacing:0.04em",
+      "pointer-events:none",
+      "white-space:nowrap"
+    ].join(";");
+    if (getComputedStyle(contenedorCentro).position === "static") {
+      contenedorCentro.style.position = "relative";
+    }
+    contenedorCentro.appendChild(visorTitulo);
+  }
 
   const visorTexto =
     document.getElementById("texto-foto") ||
@@ -87,6 +114,10 @@ const FOTOS = [
     if (img && !img.getAttribute("src")) {
       img.src = item.src;
     }
+    const label = card.querySelector("span, p, small, .caption, .pie, .titulo");
+    if (label && !label.textContent.trim()) {
+      label.textContent = item.titulo;
+    }
     card.dataset.index = String(i);
     card.addEventListener("click", () => render(i, false));
   });
@@ -120,7 +151,12 @@ const FOTOS = [
       visorImg.src = actual.src;
     }
 
-    if (visorTitulo) visorTitulo.textContent = actual.titulo;
+    if (visorTitulo) {
+      visorTitulo.textContent = actual.titulo;
+      visorTitulo.style.display = "block";
+      visorTitulo.style.visibility = "visible";
+      visorTitulo.style.opacity = "1";
+    }
     if (visorTexto && actual.texto) visorTexto.textContent = actual.texto;
     if (contadorEl) contadorEl.textContent = `${indice + 1} / ${total}`;
 
