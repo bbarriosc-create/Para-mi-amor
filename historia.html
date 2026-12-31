@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D &amp; G · Nuestra Historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="historia.css" />
+</head>
+<body>
+  <img class="fondo-escena" src="fondo.webp" alt="" aria-hidden="true" />
+  <div class="velo-escena" aria-hidden="true"></div>
+
+  <audio id="musica" loop preload="auto">
+    <source src="luna.mp3" type="audio/mpeg" />
+  </audio>
+
+  <header class="topbar">
+    <a class="marca" href="index.html">D &amp; G ♡</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="historia.html" class="activo">Nuestra Historia</a>
+      <a href="recuerdos.html">Fotografías</a>
+      <a href="secretos.html">Secretos</a>
+    </nav>
+    <div class="audio-bar">
+      <button class="btn-icono" id="btn-audio" type="button" title="Reproducir / Pausar">▶</button>
+      <button class="btn-icono" id="btn-mute" type="button" title="Silenciar / Activar">🔊</button>
+    </div>
+  </header>
+
+  <main class="escena-historia">
+    <div class="encabezado">
+      <h1>Nuestra Historia ♡</h1>
+      <div class="subtitulo">Seis meses · 1 de enero</div>
+    </div>
+
+    <section class="tablero-historia" aria-label="Carta y fotografías de nuestra historia">
+      <div class="columna-fotos izquierda">
+        <figure class="foto-marco" data-index="0">
+          <div class="foto-caja">
+            <img class="foto-bg" alt="" aria-hidden="true" />
+            <img class="foto-real" alt="" />
+          </div>
+          <figcaption></figcaption>
+        </figure>
+
+        <figure class="foto-marco" data-index="1">
+          <div class="foto-caja">
+            <img class="foto-bg" alt="" aria-hidden="true" />
+            <img class="foto-real" alt="" />
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+
+      <article class="carta-central" aria-label="Carta de amor">
+        <div class="carta-sello">D &amp; G · Seis Meses</div>
+        <div class="carta-cuerpo">
+          <p>
+            Mi amor, ❤️ <br>
+
+No quería que terminara este año sin decirte lo mucho que significas para mí. Y es que qué bonito es saber que voy a empezar un año nuevo contigo, pero más bonito todavía es saber que el primer día de ese año también cumplimos 6 meses. 🥺❤️<br><br>
+
+A veces me pongo a pensar en todo lo que hemos vivido desde aquel 1 de julio y de verdad no sabes lo feliz que me hace tenerte en mi vida. <br> Hemos tenido momentos hermosos, risas, locuras, momentos difíciles y hasta nuestras pequeñas diferencias, pero si algo tengo claro es que te sigo eligiendo. Y no porque todo sea perfecto, sino porque eres tú, porque eres la persona con la que quiero seguir construyendo tantas cosas.<br>
+
+No sé qué nos tenga preparado este año, pero sí sé algo: quiero vivirlo contigo. Quiero seguir haciéndote reír, abrazarte, molestarte, consentirte, crear recuerdos contigo y tener muchísimas historias más que algún día podamos recordar y decir: «¿Te acuerdas de cuando...?».
+
+Y quiero que nunca dudes de algo, mi niña: no eres alguien que simplemente llegó a mi vida y ya. Te has convertido en una parte muy bonita de ella. Me importas muchísimo, más de lo que a veces consigo explicarte con palabras, y aunque quizá no siempre sepa cómo demostrarlo de la manera correcta, créeme que lo que siento por ti es muy grande. <br>
+
+Gracias por estos 6 meses, por cada momento, por cada sonrisa y por dejarme ser parte de tu vida.
+
+Feliz año nuevo, mi amor. Y felices 6 meses a nosotros. ❤️ <br>
+
+Si pudiera pedir algo para este nuevo año, sería que nos siga dando oportunidades para amarnos, aprender el uno del otro y seguir eligiéndonos.
+
+Te amo muchísimo, mi niña. Y qué bonito es comenzar un año sabiendo que, entre tantas cosas que pueden cambiar, hay alguien con quien quiero seguir compartiendo mi vida: tú. ❤️
+        
+ <main class="portada">
+  <p class="frase-portada">HASTA EL INFINITO Y MÁS ALLÁ.</p>
+</main>
+            </p>
+        </div>
+      </article>
+
+      <div class="columna-fotos derecha">
+        <figure class="foto-marco" data-index="2">
+          <div class="foto-caja">
+            <img class="foto-bg" alt="" aria-hidden="true" />
+            <img class="foto-real" alt="" />
+          </div>
+          <figcaption></figcaption>
+        </figure>
+
+        <figure class="foto-marco" data-index="3">
+          <div class="foto-caja">
+            <img class="foto-bg" alt="" aria-hidden="true" />
+            <img class="foto-real" alt="" />
+          </div>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-foto" id="modal-foto" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <div class="modal-panel">
+      <button class="btn-icono modal-cerrar" id="btn-cerrar-modal" type="button" title="Cerrar">×</button>
+      <div class="modal-caja-img">
+        <img class="foto-bg" id="modal-bg" alt="" aria-hidden="true" />
+        <img id="modal-img" alt="" />
+      </div>
+      <p class="modal-pie" id="modal-pie"></p>
+    </div>
+  </div>
+
+  <script src="historia.js"></script>
+</body>
+</html>
